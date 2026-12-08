@@ -7,35 +7,17 @@ use crate::app::UpdateState;
 use crate::types::Message;
 
 pub fn section_label(label: &str) -> Element<'_, Message> {
-  text(label.to_string())
-    .size(10.5)
-    .color(Color {
-      r: 0.48,
-      g: 0.48,
-      b: 0.54,
-      a: 1.0,
-    })
-    .into()
+  text(label).size(10.5).color(style::TEXT_DIM).into()
 }
 
 pub fn zone_badge(label: &str, color: Color) -> Element<'_, Message> {
-  container(text(label.to_string()).size(11.0).color(color))
+  container(text(label).size(11.0).color(color))
     .style(move |_: &iced::Theme| iced::widget::container::Style {
-      background: Some(Background::Color(Color {
-        r: color.r,
-        g: color.g,
-        b: color.b,
-        a: 0.14,
-      })),
+      background: Some(Background::Color(color.scale_alpha(0.14))),
       border: Border {
-        color: Color {
-          r: color.r,
-          g: color.g,
-          b: color.b,
-          a: 0.30,
-        },
+        color: color.scale_alpha(0.30),
         width: 1.0,
-        radius: 5.0.into(),
+        radius: style::CONTROL_RADIUS.into(),
       },
       ..Default::default()
     })

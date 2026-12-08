@@ -23,7 +23,7 @@ Pierwotnie powstała dla [KitsuneTsuyu](https://www.twitch.tv/kitsunetsuyu).
 <tr>
 <td align="center" width="33%"><img src="https://raw.githubusercontent.com/wielorzeczownik/pulse-layer/main/assets/app-connected.png" alt="Tętno na żywo w aplikacji"/><br/><sub><b>BPM na żywo</b></sub></td>
 <td align="center" width="33%"><img src="https://raw.githubusercontent.com/wielorzeczownik/pulse-layer/main/assets/app-settings.png" alt="Ustawienia wyglądu"/><br/><sub><b>Ustawienia</b></sub></td>
-<td align="center" width="33%"><img src="https://raw.githubusercontent.com/wielorzeczownik/pulse-layer/main/assets/app-scan.png" alt="Wyszukiwanie pierścieni w pobliżu"/><br/><sub><b>Skanowanie</b></sub></td>
+<td align="center" width="33%"><img src="https://raw.githubusercontent.com/wielorzeczownik/pulse-layer/main/assets/app-scan.png" alt="Wyszukiwanie pierścieni w pobliżu"/><br/><sub><b>Szukanie</b></sub></td>
 </tr>
 </table>
 </div>
@@ -58,7 +58,7 @@ xattr -cr /Applications/PulseLayer.app
 
 ## Łączenie z pierścieniem
 
-Naładuj pierścień, otwórz PulseLayer, kliknij **Skanuj pierścienie**, a potem **Połącz** przy swoim pierścieniu.
+Naładuj pierścień, otwórz PulseLayer, kliknij **Szukaj pierścieni**, a potem **Połącz** przy swoim pierścieniu.
 
 Pierścień gada naraz tylko z jednym urządzeniem. Jeśli jest połączony z aplikacją Qring na telefonie, PulseLayer go nie znajdzie, więc najpierw wyłącz Bluetooth w telefonie.
 
@@ -89,8 +89,8 @@ Styl zmienia się w panelu **Wygląd** w PulseLayer. **Serce** to bijące serce 
 <div align="center">
 <table>
 <tr>
-<td align="center" width="50%"><img src="https://raw.githubusercontent.com/wielorzeczownik/pulse-layer/main/assets/overlay-heart.png" width="219" alt="Nakładka w stylu serca"/><br/><sub><b>Serce</b></sub></td>
-<td align="center" width="50%"><img src="https://raw.githubusercontent.com/wielorzeczownik/pulse-layer/main/assets/overlay-ecg.png" width="295" alt="Nakładka w stylu EKG"/><br/><sub><b>Linia EKG</b></sub></td>
+<td align="center" width="50%"><img src="https://raw.githubusercontent.com/wielorzeczownik/pulse-layer/main/assets/overlay-heart.png" width="213" alt="Nakładka w stylu serca"/><br/><sub><b>Serce</b></sub></td>
+<td align="center" width="50%"><img src="https://raw.githubusercontent.com/wielorzeczownik/pulse-layer/main/assets/overlay-ecg.png" width="238" alt="Nakładka w stylu EKG"/><br/><sub><b>Linia EKG</b></sub></td>
 </tr>
 </table>
 </div>
@@ -118,15 +118,16 @@ Nie ma flag wiersza poleceń ani zmiennych środowiskowych. Ustawienia lądują 
 <details>
 <summary>Wszystkie klucze</summary>
 
-| Klucz             | Domyślnie | Znaczenie                            |
-| ----------------- | --------- | ------------------------------------ |
-| `zone_calm_hex`   | `#52C27A` | kolor poziomu Spokojny               |
-| `zone_normal_hex` | `#5B9BD5` | kolor poziomu Umiarkowany            |
-| `zone_high_hex`   | `#E5B950` | kolor poziomu Podwyższony            |
-| `zone_fast_hex`   | `#E07A30` | kolor poziomu Intensywny             |
-| `zone_alarm_hex`  | `#D94545` | kolor poziomu Ekstremalny            |
-| `panel_bg_hex`    | `#0A0A12` | tło nakładki, rysowane z kryciem 82% |
-| `overlay_style`   | `"Heart"` | `"Heart"` albo `"Pulse"` (linia EKG) |
+| Klucz               | Domyślnie | Znaczenie                            |
+| ------------------- | --------- | ------------------------------------ |
+| `zone_calm_hex`     | `#52C27A` | kolor poziomu Spokojny               |
+| `zone_normal_hex`   | `#5B9BD5` | kolor poziomu Umiarkowany            |
+| `zone_high_hex`     | `#E5B950` | kolor poziomu Podwyższony            |
+| `zone_fast_hex`     | `#E07A30` | kolor poziomu Intensywny             |
+| `zone_alarm_hex`    | `#D94545` | kolor poziomu Ekstremalny            |
+| `panel_bg_hex`      | `#0A0A12` | tło nakładki, rysowane z kryciem 82% |
+| `overlay_style`     | `"Heart"` | `"Heart"` albo `"Pulse"` (linia EKG) |
+| `panel_transparent` | `false`   | ukrywa panel, zostaje sam odczyt     |
 
 Jeśli brakuje któregoś klucza albo JSON jest zepsuty, cały plik jest ignorowany i wszystko wraca do domyślnych. Kolor, który nie jest sześcioma cyframi hex, wyświetli się na szaro.
 

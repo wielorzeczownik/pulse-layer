@@ -18,7 +18,7 @@ const WINDOW_HEIGHT: f32 = 480.0;
 fn main() -> iced::Result {
   iced::application(App::new, App::update, App::view)
     .title(App::title)
-    .theme(|_state: &App| iced::Theme::Dark)
+    .theme(|_state: &App| ui::style::theme())
     .subscription(App::subscription)
     .font(iced_aw::ICED_AW_FONT_BYTES)
     .window(iced::window::Settings {

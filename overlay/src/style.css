@@ -29,12 +29,10 @@ body {
 
 .panel {
   background: var(--panel-bg);
-  border: 1.5px solid rgb(255 255 255 / 7%);
-  border-radius: 20px;
-  backdrop-filter: blur(10px);
+  border: 2px solid rgb(255 255 255 / 7%);
+  border-radius: 14px;
   transition:
     border-color 0.8s ease,
-    box-shadow 0.8s ease,
     background 0.8s ease;
 }
 
@@ -59,11 +57,11 @@ body {
 }
 
 .bpm-label {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
-  color: rgb(255 255 255 / 35%);
+  color: rgb(255 255 255 / 55%);
   text-transform: uppercase;
-  letter-spacing: 3px;
+  letter-spacing: 0.08em;
 }
 
 /* Heart widget */
@@ -81,7 +79,6 @@ body {
   color: var(--zone, rgb(255 255 255 / 50%));
   transform-origin: center;
   transition: color 0.8s ease;
-  animation: beat var(--heart-duration, 0.86s) ease-in-out infinite;
 }
 
 @keyframes beat {
@@ -114,7 +111,7 @@ body {
   font-variant-numeric: tabular-nums;
   line-height: 0.92;
   color: var(--zone, #fff);
-  letter-spacing: -2px;
+  letter-spacing: -0.036em;
   transition: color 0.8s ease;
 }
 
@@ -128,16 +125,11 @@ body {
 
 #heart-widget.off .heart {
   color: rgb(255 255 255 / 12%);
-  animation-play-state: paused;
+  animation: none;
 }
 
 #heart-widget.off {
-  border-color: rgb(255 255 255 / 4%) !important;
-  box-shadow: none !important;
-}
-
-#heart-widget.alarm .heart {
-  animation-name: beat-alarm;
+  border-color: rgb(255 255 255 / 4%);
 }
 
 @keyframes beat-alarm {
@@ -170,18 +162,39 @@ body {
 }
 
 #ecg-path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
   transition: stroke 0.8s ease;
-  animation: none;
 }
 
-#ecg-widget:not(.off) #ecg-path {
-  animation: ecg-draw var(--ecg-duration, 0.86s) linear infinite;
+/* Beat and trace only run when motion is welcome. Under reduced motion the heart
+   stays still and the ECG trace is drawn in full. */
+@media (prefers-reduced-motion: no-preference) {
+  .heart {
+    animation: beat 1s ease-in-out infinite;
+  }
+
+  #heart-widget.alarm .heart {
+    animation-name: beat-alarm;
+  }
+
+  #ecg-path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  #ecg-widget:not(.off) #ecg-path {
+    animation: ecg-draw 1s linear infinite;
+  }
 }
 
+/* Draw the trace, then fade it out instead of blanking it at the loop boundary. */
 @keyframes ecg-draw {
-  to {
+  85% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    opacity: 0;
     stroke-dashoffset: 0;
   }
 }
@@ -198,7 +211,7 @@ body {
   font-variant-numeric: tabular-nums;
   line-height: 1;
   color: var(--zone, #fff);
-  letter-spacing: -1.5px;
+  letter-spacing: -0.042em;
   transition: color 0.8s ease;
 }
 
@@ -207,6 +220,17 @@ body {
 }
 
 #ecg-widget.off {
-  border-color: rgb(255 255 255 / 4%) !important;
-  box-shadow: none !important;
+  border-color: rgb(255 255 255 / 4%);
+}
+
+/* Transparent mode: no panel, just the readout. The shadow keeps it legible over
+   bright footage. */
+.transparent .panel {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 60%);
+  background: transparent;
+  border-style: hidden;
+}
+
+.transparent #ecg-path {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 60%));
 }

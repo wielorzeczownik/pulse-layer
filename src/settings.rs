@@ -55,6 +55,9 @@ pub struct AppSettings {
   pub zone_alarm_hex: String,
   pub overlay_style: OverlayStyle,
   pub panel_bg_hex: String,
+  // Defaulted so settings files saved before this field existed still load.
+  #[serde(default)]
+  pub panel_transparent: bool,
 }
 
 impl AppSettings {
@@ -89,6 +92,7 @@ impl Default for AppSettings {
       zone_alarm_hex: "#D94545".to_string(),  // red
       overlay_style: OverlayStyle::Heart,
       panel_bg_hex: "#0A0A12".to_string(),
+      panel_transparent: false,
     }
   }
 }
@@ -140,6 +144,15 @@ mod tests {
     for (index, zone) in ZONES.into_iter().enumerate() {
       assert_eq!(settings.zone_hex(zone), format!("#00000{index}"));
     }
+  }
+
+  #[test]
+  fn settings_saved_before_the_transparent_option_still_load() {
+    let old = r##"{"zone_calm_hex":"#2D352D","zone_normal_hex":"#3C7B98","zone_high_hex":"#E5B9B0",
+      "zone_fast_hex":"#E09230","zone_alarm_hex":"#D94545","overlay_style":"Heart","panel_bg_hex":"#000000"}"##;
+    let settings: AppSettings = serde_json::from_str(old).expect("old settings parse");
+    assert_eq!(settings.zone_calm_hex, "#2D352D");
+    assert!(!settings.panel_transparent);
   }
 
   #[test]

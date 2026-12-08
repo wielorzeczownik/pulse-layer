@@ -114,6 +114,7 @@ struct OverlayConfig<'a> {
   alarm: &'a str,
   style: &'static str,
   panel_bg: &'a str,
+  transparent: bool,
 }
 
 fn format_hr(hr: Option<u8>) -> String {
@@ -133,6 +134,7 @@ fn format_config(settings: &AppSettings) -> String {
         OverlayStyle::Pulse => "pulse",
       },
       panel_bg: &settings.panel_bg_hex,
+      transparent: settings.panel_transparent,
     },
   };
   serde_json::to_string(&frame).unwrap_or_default()
@@ -180,6 +182,20 @@ mod tests {
     assert_eq!(config["fast"], settings.zone_fast_hex);
     assert_eq!(config["alarm"], settings.zone_alarm_hex);
     assert_eq!(config["panel_bg"], settings.panel_bg_hex);
+  }
+
+  #[test]
+  fn config_frame_reports_the_transparent_option() {
+    let mut settings = AppSettings::default();
+    assert_eq!(
+      parse(&format_config(&settings))["config"]["transparent"],
+      false
+    );
+    settings.panel_transparent = true;
+    assert_eq!(
+      parse(&format_config(&settings))["config"]["transparent"],
+      true
+    );
   }
 
   #[test]

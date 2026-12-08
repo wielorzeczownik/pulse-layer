@@ -89,8 +89,8 @@ You switch the style in the **Appearance** panel. **Heart** is a beating heart w
 <div align="center">
 <table>
 <tr>
-<td align="center" width="50%"><img src="https://raw.githubusercontent.com/wielorzeczownik/pulse-layer/main/assets/overlay-heart.png" width="219" alt="Heart overlay style"/><br/><sub><b>Heart</b></sub></td>
-<td align="center" width="50%"><img src="https://raw.githubusercontent.com/wielorzeczownik/pulse-layer/main/assets/overlay-ecg.png" width="295" alt="ECG overlay style"/><br/><sub><b>ECG</b></sub></td>
+<td align="center" width="50%"><img src="https://raw.githubusercontent.com/wielorzeczownik/pulse-layer/main/assets/overlay-heart.png" width="213" alt="Heart overlay style"/><br/><sub><b>Heart</b></sub></td>
+<td align="center" width="50%"><img src="https://raw.githubusercontent.com/wielorzeczownik/pulse-layer/main/assets/overlay-ecg.png" width="238" alt="ECG overlay style"/><br/><sub><b>ECG</b></sub></td>
 </tr>
 </table>
 </div>
@@ -118,15 +118,16 @@ There are no command-line flags or environment variables. Settings are saved to 
 <details>
 <summary>All keys</summary>
 
-| Key               | Default   | Meaning                                  |
-| ----------------- | --------- | ---------------------------------------- |
-| `zone_calm_hex`   | `#52C27A` | calm zone color                          |
-| `zone_normal_hex` | `#5B9BD5` | normal zone color                        |
-| `zone_high_hex`   | `#E5B950` | high zone color                          |
-| `zone_fast_hex`   | `#E07A30` | fast zone color                          |
-| `zone_alarm_hex`  | `#D94545` | alarm zone color                         |
-| `panel_bg_hex`    | `#0A0A12` | overlay background, drawn at 82% opacity |
-| `overlay_style`   | `"Heart"` | `"Heart"` or `"Pulse"` (the ECG line)    |
+| Key                 | Default   | Meaning                                  |
+| ------------------- | --------- | ---------------------------------------- |
+| `zone_calm_hex`     | `#52C27A` | calm zone color                          |
+| `zone_normal_hex`   | `#5B9BD5` | normal zone color                        |
+| `zone_high_hex`     | `#E5B950` | high zone color                          |
+| `zone_fast_hex`     | `#E07A30` | fast zone color                          |
+| `zone_alarm_hex`    | `#D94545` | alarm zone color                         |
+| `panel_bg_hex`      | `#0A0A12` | overlay background, drawn at 82% opacity |
+| `overlay_style`     | `"Heart"` | `"Heart"` or `"Pulse"` (the ECG line)    |
+| `panel_transparent` | `false`   | hide the panel and show only the readout |
 
 If any key is missing or the JSON is broken, the whole file is ignored and everything goes back to defaults. A color that isn't six hex digits shows up grey.
 

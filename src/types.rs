@@ -7,6 +7,16 @@ pub struct DeviceInfo {
   pub rssi: Option<i16>,
 }
 
+// Detail strings are the platform's own error text, shown after the localized message.
+#[derive(Debug, Clone)]
+pub enum BleError {
+  Permission,
+  NoAdapter,
+  Unavailable(String),
+  Scan(String),
+  Connect(String),
+}
+
 #[derive(Debug, Clone)]
 pub enum BleCmd {
   StartScan,
@@ -21,8 +31,7 @@ pub enum BleEvent {
   Connected(String, String),
   Disconnected,
   HeartRate(u8),
-  Error(String),
-  Status(String),
+  Error(BleError),
 }
 
 #[derive(Debug, Clone)]
@@ -44,6 +53,7 @@ pub enum Message {
   SetZoneHex(ZoneKind, String),
   SetOverlayStyle(OverlayStyle),
   SetPanelBg(String),
+  SetPanelTransparent(bool),
 
   // BLE events
   BleEvent(BleEvent),
