@@ -294,6 +294,11 @@ jobs:
           TARGET: ${{ matrix.target }}
         run: |
           set -euo pipefail
+          # cargo-packager saves AppRun as 0744, which appimagetool rejects; pre-seed it as 0755.
+          apprun="$HOME/.cache/.cargo-packager/AppImage/AppRun-${TARGET%%-*}"
+          mkdir -p "$(dirname "$apprun")"
+          curl -fsSL -o "$apprun" "https://github.com/tauri-apps/binary-releases/releases/download/apprun-old/AppRun-${TARGET%%-*}"
+          chmod 0755 "$apprun"
           cargo packager --release --target "$TARGET" --formats deb,appimage
           out="target/${TARGET}/release"
           cp "$out"/*.deb "dist/pulse-layer-${TARGET}.deb"
