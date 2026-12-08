@@ -5,6 +5,35 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1](https://github.com/wielorzeczownik/pulse-layer/compare/v0.4.0...v0.4.1) - 2026-12-08
+
+### Security
+
+- Update rust crate serde_json to v1.0.157 [security] (#412) ([76d444e](https://github.com/wielorzeczownik/pulse-layer/commit/76d444e8e259a2fe6b8489cc41e5422c1e2cf757))
+
+### Documentation
+
+- Link tech badges to their homepages ([cb918dc](https://github.com/wielorzeczownik/pulse-layer/commit/cb918dc589c0793b349e3fd428781dfd4ac36cab))
+- Move logo above title and tidy badges ([5dacd26](https://github.com/wielorzeczownik/pulse-layer/commit/5dacd2680a3c8e38fc0f9fcb42601c824e628757))
+
+### CI/CD
+
+- Run label and assign on pull_request now that pull_request_target is blocked (#413) ([886e6e9](https://github.com/wielorzeczownik/pulse-layer/commit/886e6e9c0b5be485f9289d069cd10208d096213a))
+- Update dtolnay/rust-toolchain digest to 3900882 (#386) ([8202919](https://github.com/wielorzeczownik/pulse-layer/commit/8202919cd13acf2bc6584db53013ab2f2c0a47bb))
+- Update taiki-e/install-action action to v2.90.8 (#400) ([d9d459e](https://github.com/wielorzeczownik/pulse-layer/commit/d9d459e5a5cdf553bbd3e246ae521b6c5bd7d605))
+
+### Dependencies
+
+- Update dependency eslint-config-prettier to v10.1.9 (#404) ([803cc8e](https://github.com/wielorzeczownik/pulse-layer/commit/803cc8ed3a2e1227c2394b15f40b39eab6dd6ebc))
+- Update html-eslint monorepo to v0.69.0 (#403) ([2ea36e9](https://github.com/wielorzeczownik/pulse-layer/commit/2ea36e96687cb6578cd2dbad02b94a46a7322e29))
+- Update dependency vite to v8.4.0 (#402) ([0ed2243](https://github.com/wielorzeczownik/pulse-layer/commit/0ed22437331df7184919aa88161b9cd71fb25f68))
+- Update dependency typescript-eslint to v8.74.0 (#401) ([7f36133](https://github.com/wielorzeczownik/pulse-layer/commit/7f36133682f46a1d4645be39eb0bc51eaf296a0f))
+- Update rust crate anyhow to v1.0.105 (#399) ([85e5dc3](https://github.com/wielorzeczownik/pulse-layer/commit/85e5dc303501fe1c1a9e091068e57a838f619b2c))
+- Update dependency vitest to v5.1.2 (#398) ([c537c45](https://github.com/wielorzeczownik/pulse-layer/commit/c537c45c30f558da3a7fe5593b06e07188181fb3))
+- Update dependency eslint-plugin-sonarjs to v4.2.3 (#397) ([176bdec](https://github.com/wielorzeczownik/pulse-layer/commit/176bdec1bb9328129b4787b73d98dd4333b2bfc1))
+- Update dependency @types/node to v26.6.11 (#396) ([b5c696d](https://github.com/wielorzeczownik/pulse-layer/commit/b5c696d00017e1abc0af82054b307f9e733abe97))
+- Update dependency typescript-eslint to v8.73.0 (#392) ([a154d77](https://github.com/wielorzeczownik/pulse-layer/commit/a154d77af6e0d636f9df2f0cc642e4dbd63589d2))
+
 ## [0.4.0](https://github.com/wielorzeczownik/pulse-layer/compare/v0.3.3...v0.4.0) - 2026-11-23
 
 ### Features
