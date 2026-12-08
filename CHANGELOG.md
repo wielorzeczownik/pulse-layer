@@ -5,6 +5,29 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0](https://github.com/wielorzeczownik/pulse-layer/compare/v0.4.1...v0.5.0) - 2026-12-08
+
+### Features
+
+- Refresh app and overlay styling, add transparent overlay background (#414) ([50194df](https://github.com/wielorzeczownik/pulse-layer/commit/50194df7801eb1b6aad8f5a6fb60a3394586d1ac))
+
+### Bug Fixes
+
+- Pre-seed AppRun with 0755 so appimagetool accepts it ([37e15b1](https://github.com/wielorzeczownik/pulse-layer/commit/37e15b1867c92e810182f6426177fd2aa6fc29c3))
+
+### CI/CD
+
+- Update dependency prettier to v3.10.2 (#408) ([c0bde6a](https://github.com/wielorzeczownik/pulse-layer/commit/c0bde6ac2dab2297ebc42d6f8269e7313b6acc2a))
+- Update taiki-e/install-action action to v2.90.11 (#409) ([bb6490e](https://github.com/wielorzeczownik/pulse-layer/commit/bb6490ecccf8ac422208e2d8157cb98c983bfb13))
+- Update davidanson/markdownlint-cli2-action action to v25.1.0 (#411) ([aad081e](https://github.com/wielorzeczownik/pulse-layer/commit/aad081eacd646d2b0a007e9a757f8e19a9f8c840))
+- Update anchore/sbom-action action to v0.24.4 (#407) ([8661fa4](https://github.com/wielorzeczownik/pulse-layer/commit/8661fa4aec5b0a18233d56fbbd9475a5bbf3c9ac))
+
+### Dependencies
+
+- Update dependency eslint to v10.16.0 (#410) ([f80feb5](https://github.com/wielorzeczownik/pulse-layer/commit/f80feb51ced764cbe026cf1ee6ac0be6de42a1cb))
+- Update dependency vite to v8.4.1 (#406) ([c4d827b](https://github.com/wielorzeczownik/pulse-layer/commit/c4d827b5bebf178adde1cf5d56e2774b42b30197))
+- Update dependency stylelint-config-recess-order to v7.10.2 (#405) ([d251ba4](https://github.com/wielorzeczownik/pulse-layer/commit/d251ba476864a3d2294baa67a684107e66b4e84a))
+
 ## [0.4.1](https://github.com/wielorzeczownik/pulse-layer/compare/v0.4.0...v0.4.1) - 2026-12-08
 
 ### Security
