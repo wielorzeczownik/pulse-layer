@@ -1,4 +1,3 @@
-import type { Zone } from './zones';
 import { DEFAULT_COLORS, hexToRgba, zoneForBpm } from './zones';
 
 interface Config {
@@ -9,22 +8,32 @@ interface Config {
   alarm?: string;
   panel_bg?: string;
   style?: string;
+  transparent?: boolean;
 }
 
 interface WsMessage {
   config?: Config;
-  bpm?: number;
+  // The server sends null once the ring disconnects.
+  bpm?: number | null;
 }
 
 const root = document.documentElement;
-const heartElement = document.getElementById('heart-widget') as HTMLDivElement;
-const hwBpm = document.getElementById('hw-bpm') as HTMLSpanElement;
-const heartGlyph = document.getElementById('heart') as HTMLSpanElement;
-const ecgElement = document.getElementById('ecg-widget') as HTMLDivElement;
-const ecgBpmElement = document.getElementById('ecg-bpm') as HTMLSpanElement;
-const ecgPath = document.getElementById(
-  'ecg-path'
-) as unknown as SVGPathElement;
+const heartWidget = document.querySelector<HTMLDivElement>('#heart-widget')!;
+const ecgWidget = document.querySelector<HTMLDivElement>('#ecg-widget')!;
+const ecgPath = document.querySelector<SVGPathElement>('#ecg-path')!;
+
+const widgets = {
+  heart: {
+    panel: heartWidget,
+    value: document.querySelector<HTMLSpanElement>('#hw-bpm')!,
+    beat: document.querySelector<HTMLSpanElement>('#heart')!,
+  },
+  pulse: {
+    panel: ecgWidget,
+    value: document.querySelector<HTMLSpanElement>('#ecg-bpm')!,
+    beat: ecgPath,
+  },
+};
 
 const colors: Record<string, string> = { ...DEFAULT_COLORS };
 
@@ -33,77 +42,53 @@ const state = {
   activeStyle: 'heart',
 };
 
-function applyPanelZone(panel: HTMLElement, zone: Zone): void {
-  panel.className = `panel ${zone.cls}`;
-  const color = colors[zone.cls];
-  panel.style.borderColor = hexToRgba(color, zone.borderA);
-  panel.style.boxShadow =
-    zone.glowA > 0
-      ? `0 0 ${zone.glowPx}px ${hexToRgba(color, zone.glowA)}`
-      : '';
-  if (panel === ecgElement) ecgPath.style.setProperty('stroke', color);
-}
-
 function applyConfig(config: Config): void {
-  const zoneMap: Record<string, string> = {
-    calm: '--calm-color',
-    normal: '--normal-color',
-    high: '--high-color',
-    fast: '--fast-color',
-    alarm: '--alarm-color',
-  };
-  for (const [key, property] of Object.entries(zoneMap)) {
-    const value = config[key as keyof Config];
-    if (!value) {
-      continue;
-    }
-
+  for (const key of ['calm', 'normal', 'high', 'fast', 'alarm'] as const) {
+    const value = config[key];
+    if (!value) continue;
     colors[key] = value;
-    root.style.setProperty(property, value);
+    root.style.setProperty(`--${key}-color`, value);
   }
   if (config.panel_bg) {
     root.style.setProperty('--panel-bg', hexToRgba(config.panel_bg, 0.82));
   }
+  if (config.transparent !== undefined) {
+    document.body.classList.toggle('transparent', config.transparent);
+  }
   if (config.style !== undefined) {
     state.activeStyle = config.style;
-    heartElement.style.display =
-      state.activeStyle === 'heart' ? 'flex' : 'none';
-    ecgElement.style.display = state.activeStyle === 'pulse' ? 'flex' : 'none';
+    heartWidget.style.display = state.activeStyle === 'heart' ? 'flex' : 'none';
+    ecgWidget.style.display = state.activeStyle === 'pulse' ? 'flex' : 'none';
   }
   if (state.currentBpm !== undefined) applyBpm(state.currentBpm);
 }
 
 function applyBpm(bpm?: number): void {
   state.currentBpm = bpm;
-  if (state.activeStyle === 'pulse') {
-    applyEcgBpm(bpm);
-  } else {
-    applyHeartBpm(bpm);
-  }
-}
+  const { panel, value, beat } =
+    state.activeStyle === 'pulse' ? widgets.pulse : widgets.heart;
 
-function applyHeartBpm(bpm?: number): void {
   if (bpm === undefined) {
-    hwBpm.textContent = '--';
-    heartElement.className = 'panel off';
-    heartElement.style.borderColor = heartElement.style.boxShadow = '';
+    value.textContent = '--';
+    panel.className = 'panel off';
+    panel.style.borderColor = '';
     return;
   }
-  hwBpm.textContent = String(bpm);
-  heartGlyph.style.setProperty('--heart-duration', (60 / bpm).toFixed(3) + 's');
-  applyPanelZone(heartElement, zoneForBpm(bpm));
-}
 
-function applyEcgBpm(bpm?: number): void {
-  if (bpm === undefined) {
-    ecgBpmElement.textContent = '--';
-    ecgElement.className = 'panel off';
-    ecgElement.style.borderColor = ecgElement.style.boxShadow = '';
-    return;
+  const zone = zoneForBpm(bpm);
+  const color = colors[zone.cls];
+  value.textContent = String(bpm);
+  panel.className = `panel ${zone.cls}`;
+  panel.style.borderColor = hexToRgba(color, zone.borderA);
+  if (beat === ecgPath) ecgPath.style.stroke = color;
+
+  // The keyframes last 1s (one beat at 60 bpm). Changing the playback rate keeps
+  // the current phase, while changing animation-duration would make the beat jump.
+  // Skip CSS transitions (the zone color fade), only the beat follows the pulse.
+  for (const animation of beat.getAnimations()) {
+    if (animation instanceof CSSAnimation)
+      animation.updatePlaybackRate(bpm / 60);
   }
-  ecgBpmElement.textContent = String(bpm);
-  ecgPath.style.setProperty('--ecg-duration', (60 / bpm).toFixed(3) + 's');
-  applyPanelZone(ecgElement, zoneForBpm(bpm));
 }
 
 function connect(): void {
@@ -112,7 +97,7 @@ function connect(): void {
     try {
       const message = JSON.parse(event.data) as WsMessage;
       if (message.config !== undefined) applyConfig(message.config);
-      if (message.bpm !== undefined) applyBpm(message.bpm);
+      if (message.bpm !== undefined) applyBpm(message.bpm ?? undefined);
     } catch {
       // ignore malformed frames
     }

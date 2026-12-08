@@ -1,4 +1,3 @@
-// Packet format: [cmd (1 B)][payload (14 B, zero-padded)][checksum (1 B)]
 const PACKET_SIZE: usize = 16;
 
 // The ring sets bit 7 of the cmd byte as a response flag; CMD_* constants don't carry it

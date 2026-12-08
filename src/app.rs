@@ -13,7 +13,7 @@ use crate::i18n::Strings;
 use crate::server;
 use crate::server::PORT;
 use crate::settings::AppSettings;
-use crate::types::{BleCmd, BleEvent, DeviceInfo, Message};
+use crate::types::{BleCmd, BleError, BleEvent, DeviceInfo, Message};
 use crate::ui;
 use crate::update;
 use cargo_packager_updater::Update;
@@ -166,58 +166,75 @@ impl App {
       Message::SetZoneHex(zone, hex) => {
         self.color_picker_zone = None;
         self.settings.set_zone_hex(zone, hex);
-        config::save(&self.settings);
-        let _ = self.settings_tx.send(self.settings.clone());
+        self.save_settings();
       }
       Message::SetOverlayStyle(style) => {
         self.settings.overlay_style = style;
-        config::save(&self.settings);
-        let _ = self.settings_tx.send(self.settings.clone());
+        self.save_settings();
       }
       Message::SetPanelBg(hex) => {
         self.bg_picker_open = false;
         self.settings.panel_bg_hex = hex;
-        config::save(&self.settings);
-        let _ = self.settings_tx.send(self.settings.clone());
+        self.save_settings();
+      }
+      Message::SetPanelTransparent(transparent) => {
+        self.settings.panel_transparent = transparent;
+        self.save_settings();
       }
       Message::UpdateFound(_) | Message::InstallUpdate | Message::UpdateFailed(_) => {
         return self.on_update(message);
       }
-      Message::BleEvent(event) => match event {
-        BleEvent::ScanUpdate(list) => {
-          self.devices = list;
-        }
-        BleEvent::Connected(id, name) => {
-          self.connected_id = Some(id);
-          self.connected_name = Some(name);
-          self.scanning = false;
-          self.screen = Screen::Connected;
-          self.status = format!(
-            "{}  {} http://localhost:{}",
-            lang.status_connected, lang.overlay_hint, PORT
-          );
-        }
-        BleEvent::Disconnected => {
-          self.connected_id = None;
-          self.connected_name = None;
-          self.heart_rate = None;
-          let _ = self.hr_tx.send(None);
-          self.screen = Screen::Scanning;
-          self.status = lang.status_disconnected.to_string();
-        }
-        BleEvent::HeartRate(hr) => {
-          self.heart_rate = Some(hr);
-          let _ = self.hr_tx.send(Some(hr));
-        }
-        BleEvent::Error(err) => {
-          self.status = format!("{}: {err}", lang.status_error);
-        }
-        BleEvent::Status(status) => {
-          self.status = status;
-        }
-      },
+      Message::BleEvent(event) => self.on_ble(event),
     }
     Task::none()
+  }
+
+  fn on_ble(&mut self, event: BleEvent) {
+    let lang = self.lang;
+    match event {
+      BleEvent::ScanUpdate(list) => {
+        self.devices = list;
+      }
+      BleEvent::Connected(id, name) => {
+        self.connected_id = Some(id);
+        self.connected_name = Some(name);
+        self.scanning = false;
+        self.screen = Screen::Connected;
+        self.status = format!(
+          "{}  {} http://localhost:{}",
+          lang.status_connected, lang.overlay_hint, PORT
+        );
+      }
+      BleEvent::Disconnected => {
+        self.connected_id = None;
+        self.connected_name = None;
+        self.heart_rate = None;
+        let _ = self.hr_tx.send(None);
+        self.screen = Screen::Scanning;
+        self.status = lang.status_disconnected.to_string();
+      }
+      BleEvent::HeartRate(hr) => {
+        self.heart_rate = Some(hr);
+        let _ = self.hr_tx.send(Some(hr));
+      }
+      BleEvent::Error(err) => {
+        self.status = match err {
+          BleError::Permission => lang.err_permission.to_string(),
+          BleError::NoAdapter => lang.err_no_adapter.to_string(),
+          BleError::Unavailable(detail) => format!("{} ({detail})", lang.err_unavailable),
+          BleError::Scan(detail) => {
+            self.scanning = false;
+            format!("{} ({detail})", lang.err_scan)
+          }
+          BleError::Connect(detail) => format!("{} ({detail})", lang.err_connect),
+        };
+      }
+    }
+  }
+
+  fn save_settings(&self) {
+    config::save(&self.settings);
+    let _ = self.settings_tx.send(self.settings.clone());
   }
 
   fn on_update(&mut self, message: Message) -> Task<Message> {
@@ -242,7 +259,7 @@ impl App {
         );
       }
       (Message::UpdateFailed(err), UpdateState::Installing(found)) => {
-        self.status = format!("{}: {err}", lang.status_error);
+        self.status = format!("{} ({err})", lang.err_update);
         self.update = UpdateState::Available(found);
       }
       (_, state) => self.update = state,

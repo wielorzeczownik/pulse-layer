@@ -39,10 +39,7 @@ fn build_stream(data: &BleData) -> BoxStream<'static, Message> {
       // get None and skip spawning a duplicate worker.
       let cmd_rx = { cmd_rx.lock().unwrap().take() };
       if let Some(rx) = cmd_rx {
-        let tx = evt_tx.clone();
-        tokio::spawn(async move {
-          ble_worker(rx, tx).await;
-        });
+        tokio::spawn(ble_worker(rx, evt_tx.clone()));
       }
 
       let evt_rx_taken = { evt_rx.lock().unwrap().take() };

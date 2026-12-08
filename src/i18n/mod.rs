@@ -10,6 +10,7 @@ pub struct Strings {
   pub scan_stop: &'static str,
   pub scan_searching: &'static str,
   pub btn_connect: &'static str,
+  pub devices_found: &'static str,
 
   // Connected view
   pub unknown_device: &'static str,
@@ -23,8 +24,10 @@ pub struct Strings {
 
   // Settings view
   pub settings_title: &'static str,
+  pub btn_settings: &'static str,
   pub btn_close: &'static str,
   pub label_bg: &'static str,
+  pub label_transparent: &'static str,
   pub label_indicator_color: &'static str,
   pub label_style: &'static str,
   pub style_heart: &'static str,
@@ -32,7 +35,7 @@ pub struct Strings {
   pub label_preview: &'static str,
   pub hex_placeholder: &'static str,
 
-  // Status messages (for main.rs update logic)
+  // Status messages
   pub status_initial: &'static str,
   pub status_scanning: &'static str,
   pub status_stopped: &'static str,
@@ -40,7 +43,12 @@ pub struct Strings {
   pub status_connected: &'static str,
   pub status_disconnecting: &'static str,
   pub status_disconnected: &'static str,
-  pub status_error: &'static str,
+  pub err_permission: &'static str,
+  pub err_no_adapter: &'static str,
+  pub err_unavailable: &'static str,
+  pub err_scan: &'static str,
+  pub err_connect: &'static str,
+  pub err_update: &'static str,
   pub update_available: &'static str,
   pub btn_update: &'static str,
   pub status_updating: &'static str,

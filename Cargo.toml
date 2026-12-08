@@ -2,7 +2,7 @@
 name = "pulse-layer"
 version = "0.4.1"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.100"
 description = "Real-time heart rate OBS overlay powered by a Bluetooth smart ring"
 license = "MIT"
 repository = "https://github.com/wielorzeczownik/pulse-layer"

@@ -2,16 +2,14 @@ export interface Zone {
   max: number;
   cls: string;
   borderA: number;
-  glowA: number;
-  glowPx: number;
 }
 
 export const ZONES: Zone[] = [
-  { max: 64, cls: 'calm', borderA: 0.2, glowA: 0, glowPx: 0 },
-  { max: 80, cls: 'normal', borderA: 0.2, glowA: 0, glowPx: 0 },
-  { max: 100, cls: 'high', borderA: 0.25, glowA: 0, glowPx: 0 },
-  { max: 130, cls: 'fast', borderA: 0.35, glowA: 0.15, glowPx: 22 },
-  { max: 999, cls: 'alarm', borderA: 0.55, glowA: 0.22, glowPx: 38 },
+  { max: 64, cls: 'calm', borderA: 0.2 },
+  { max: 80, cls: 'normal', borderA: 0.2 },
+  { max: 100, cls: 'high', borderA: 0.25 },
+  { max: 130, cls: 'fast', borderA: 0.45 },
+  { max: 999, cls: 'alarm', borderA: 0.7 },
 ];
 
 export const DEFAULT_COLORS: Record<string, string> = {

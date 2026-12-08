@@ -1,5 +1,5 @@
-use iced::widget::{Space, button, column, container, row, text, text_input};
-use iced::{Alignment, Background, Border, Color, Element, Length};
+use iced::widget::{Space, button, checkbox, column, container, row, text, text_input};
+use iced::{Alignment, Element, Length};
 use iced_aw::ColorPicker;
 
 use super::{helpers, style};
@@ -25,9 +25,9 @@ pub fn settings_view(app: &App) -> Element<'_, Message> {
   let lang = app.lang;
 
   let header = row![
-    text(lang.settings_title).size(18.0).color(Color::WHITE),
+    text(lang.settings_title).size(18.0).color(style::TEXT),
     Space::new().width(Length::Fill),
-    button(text(format!("✕  {}", lang.btn_close)).size(12.5))
+    button(text(lang.btn_close).size(12.5))
       .style(style::btn_ghost)
       .on_press(Message::CloseSettings)
       .padding([7, 14]),
@@ -39,8 +39,6 @@ pub fn settings_view(app: &App) -> Element<'_, Message> {
     Space::new().height(8.0),
     style_toggle(app),
     Space::new().height(16.0),
-    helpers::section_label(lang.label_bg),
-    Space::new().height(8.0),
     background_row(app),
     Space::new().height(16.0),
     helpers::section_label(lang.label_indicator_color),
@@ -86,29 +84,7 @@ fn zone_inputs(app: &App) -> Element<'_, Message> {
     let dot_btn = button(text(""))
       .width(28.0)
       .height(28.0)
-      .style(
-        move |_: &iced::Theme, status: iced::widget::button::Status| {
-          let border_alpha = if matches!(status, iced::widget::button::Status::Hovered) {
-            0.80
-          } else {
-            0.45
-          };
-          iced::widget::button::Style {
-            background: Some(Background::Color(color)),
-            border: Border {
-              color: Color {
-                r: color.r,
-                g: color.g,
-                b: color.b,
-                a: border_alpha,
-              },
-              width: 2.0,
-              radius: 6.0.into(),
-            },
-            ..Default::default()
-          }
-        },
-      )
+      .style(style::swatch(color))
       .on_press(Message::OpenColorPicker(zone));
 
     let picker = ColorPicker::new(
@@ -153,7 +129,7 @@ fn preview_panel(app: &App) -> Element<'_, Message> {
     let col = parse_hex_color(settings.zone_hex(zone));
     let row = row![
       text("♥").size(13.0).color(col),
-      text(get_label(lang)).size(8.0).color(col),
+      text(get_label(lang)).size(10.5).color(col),
     ]
     .spacing(5)
     .align_y(Alignment::Center);
@@ -169,7 +145,7 @@ fn preview_panel(app: &App) -> Element<'_, Message> {
       ]
       .spacing(8)
       .align_y(Alignment::Center),
-      text("BPM").size(10.5).color(style::TEXT_FAINT),
+      text(lang.bpm).size(10.5).color(style::TEXT_DIM),
       Space::new().height(8.0),
       preview_zones,
     ]
@@ -187,7 +163,7 @@ fn style_toggle(app: &App) -> Element<'_, Message> {
   let lang = app.lang;
   let is_heart = app.settings.overlay_style == OverlayStyle::Heart;
   row![
-    button(text(format!("♥  {}", lang.style_heart)).size(12.5))
+    button(text(lang.style_heart).size(12.5))
       .style(if is_heart {
         style::btn_primary
       } else {
@@ -195,7 +171,7 @@ fn style_toggle(app: &App) -> Element<'_, Message> {
       })
       .on_press(Message::SetOverlayStyle(OverlayStyle::Heart))
       .padding([7, 14]),
-    button(text(format!("〰  {}", lang.style_pulse)).size(12.5))
+    button(text(lang.style_pulse).size(12.5))
       .style(if is_heart {
         style::btn_ghost
       } else {
@@ -208,7 +184,8 @@ fn style_toggle(app: &App) -> Element<'_, Message> {
   .into()
 }
 
-// Panel background color: colored dot (opens a picker) + hex text field.
+// Panel background: colored dot (opens a picker) + hex text field, and a
+// transparent option that drops the panel entirely.
 fn background_row(app: &App) -> Element<'_, Message> {
   let lang = app.lang;
   let settings = &app.settings;
@@ -217,29 +194,7 @@ fn background_row(app: &App) -> Element<'_, Message> {
   let bg_dot = button(text(""))
     .width(28.0)
     .height(28.0)
-    .style(
-      move |_: &iced::Theme, status: iced::widget::button::Status| {
-        let border_alpha = if matches!(status, iced::widget::button::Status::Hovered) {
-          0.80
-        } else {
-          0.45
-        };
-        iced::widget::button::Style {
-          background: Some(Background::Color(bg_color)),
-          border: Border {
-            color: Color {
-              r: bg_color.r,
-              g: bg_color.g,
-              b: bg_color.b,
-              a: border_alpha,
-            },
-            width: 2.0,
-            radius: 6.0.into(),
-          },
-          ..Default::default()
-        }
-      },
-    )
+    .style(style::swatch(bg_color))
     .on_press(Message::OpenBgPicker);
 
   let bg_picker = ColorPicker::new(
@@ -251,7 +206,7 @@ fn background_row(app: &App) -> Element<'_, Message> {
   )
   .style(style::color_picker);
 
-  row![
+  let color_row = row![
     text(lang.label_bg)
       .size(12.0)
       .color(style::TEXT_MUTED)
@@ -265,6 +220,18 @@ fn background_row(app: &App) -> Element<'_, Message> {
       .width(Length::Fill),
   ]
   .spacing(8)
-  .align_y(Alignment::Center)
+  .align_y(Alignment::Center);
+
+  let transparent = checkbox(settings.panel_transparent)
+    .label(lang.label_transparent)
+    .on_toggle(Message::SetPanelTransparent)
+    .size(16)
+    .text_size(12.0);
+
+  column![
+    color_row,
+    row![Space::new().width(Length::Fixed(110.0)), transparent].spacing(8),
+  ]
+  .spacing(10)
   .into()
 }
