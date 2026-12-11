@@ -4,7 +4,11 @@ Every contribution helps, including a typo fix, a bug report, support for anothe
 
 ## Setup
 
-You need Rust and Node.js. On Linux, also run `scripts/install-linux-deps.sh` for the system libraries.
+You need Rust and Node.js. On Linux, also install the system libraries:
+
+```bash
+sudo apt-get install libdbus-1-dev libwayland-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev pkg-config
+```
 
 ```bash
 git clone https://github.com/wielorzeczownik/pulse-layer.git
