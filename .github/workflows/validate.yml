@@ -126,7 +126,9 @@ jobs:
           cache-dependency-path: overlay/package-lock.json
 
       - name: Install Linux system dependencies
-        run: bash scripts/install-linux-deps.sh
+        uses: awalsh128/cache-apt-pkgs-action@9b0ebd2696a96af6cadc7d8863f1facc97353a82 # v2.0.4
+        with:
+          packages: libdbus-1-dev libwayland-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev pkg-config
 
       - name: Cargo test
         run: cargo test --locked
@@ -159,7 +161,9 @@ jobs:
           cache-dependency-path: overlay/package-lock.json
 
       - name: Install Linux system dependencies
-        run: bash scripts/install-linux-deps.sh
+        uses: awalsh128/cache-apt-pkgs-action@9b0ebd2696a96af6cadc7d8863f1facc97353a82 # v2.0.4
+        with:
+          packages: libdbus-1-dev libwayland-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev pkg-config
 
       - name: Format check
         run: cargo fmt --check
