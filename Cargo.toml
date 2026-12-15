@@ -21,7 +21,7 @@ categories = ["gui", "network-programming"]
 [dependencies]
 # Runtime + error handling
 tokio = { version = "1.50.0", features = ["full"] }
-anyhow = "1.0.102"
+anyhow = "1.0.105"
 
 # HTTP server
 axum = { version = "0.8.8", features = ["ws"] }
