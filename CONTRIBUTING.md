@@ -41,7 +41,7 @@ cd ..
 npx prettier --check .
 shfmt --diff scripts/ run_macos.sh
 shellcheck scripts/*.sh run_macos.sh
-actionlint
+jactionlint
 markdownlint-cli2 "**/*.md"
 ```
 
