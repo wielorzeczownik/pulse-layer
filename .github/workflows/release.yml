@@ -18,6 +18,10 @@ env:
   # renovate: datasource=crate depName=cargo-packager
   CARGO_PACKAGER_VERSION: 0.11.8
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   release-please:
     name: Release PR
