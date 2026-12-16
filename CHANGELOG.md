@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.2](https://github.com/wielorzeczownik/pulse-layer/compare/v0.5.1...v0.5.2) (2026-12-16)
+
+
+### Fixed
+
+* **release:** release the windows build fix as 0.5.2 ([#430](https://github.com/wielorzeczownik/pulse-layer/issues/430)) ([6d838a7](https://github.com/wielorzeczownik/pulse-layer/commit/6d838a7c9138eed5d80b0a40a76d4eeda47f95a0))
+
 ## [0.5.1](https://github.com/wielorzeczownik/pulse-layer/compare/v0.5.0...v0.5.1) (2026-12-16)
 
 
