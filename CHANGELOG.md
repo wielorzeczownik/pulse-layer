@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.1](https://github.com/wielorzeczownik/pulse-layer/compare/v0.5.0...v0.5.1) (2026-12-16)
+
+
+### Fixed
+
+* **deps:** update rust crate anyhow to 1.0.105 ([#421](https://github.com/wielorzeczownik/pulse-layer/issues/421)) ([ccc427c](https://github.com/wielorzeczownik/pulse-layer/commit/ccc427c918fb853f5b513ab4595487279e808d87))
+* **deps:** update rust crate axum to 0.8.9 ([#422](https://github.com/wielorzeczownik/pulse-layer/issues/422)) ([55d17f8](https://github.com/wielorzeczownik/pulse-layer/commit/55d17f801233a5432d4f2fb11a339daed1ede494))
+* **deps:** update rust crate btleplug to 0.13.5 ([#423](https://github.com/wielorzeczownik/pulse-layer/issues/423)) ([c184ff4](https://github.com/wielorzeczownik/pulse-layer/commit/c184ff4b608fbb16b7063b1de914da97797af760))
+* **deps:** update rust crate futures to 0.3.34 ([#424](https://github.com/wielorzeczownik/pulse-layer/issues/424)) ([8f81da8](https://github.com/wielorzeczownik/pulse-layer/commit/8f81da823efe58d3120c64d9a380ec7912e359ba))
+* **deps:** update rust crate iced_aw to 0.14.1 ([#425](https://github.com/wielorzeczownik/pulse-layer/issues/425)) ([490bdcd](https://github.com/wielorzeczownik/pulse-layer/commit/490bdcdc0321cbf91681edd786f6105affd702ae))
+* **deps:** update rust crate tokio to 1.54.2 ([#426](https://github.com/wielorzeczownik/pulse-layer/issues/426)) ([3247646](https://github.com/wielorzeczownik/pulse-layer/commit/324764612958a6874b75e229b0910b3be5b3f41b))
+* **deps:** update rust crate uuid to 1.29.3 ([#427](https://github.com/wielorzeczownik/pulse-layer/issues/427)) ([cfb28dd](https://github.com/wielorzeczownik/pulse-layer/commit/cfb28dd942345814e98ed224b1c4fc53667e2cb0))
+
 ## [0.5.0](https://github.com/wielorzeczownik/pulse-layer/compare/v0.4.1...v0.5.0) (2026-12-08)
 
 ### Added
