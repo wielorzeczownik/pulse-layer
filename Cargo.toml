@@ -27,7 +27,7 @@ anyhow = "1.0.105"
 axum = { version = "0.8.9", features = ["ws"] }
 
 # Bluetooth
-btleplug = "0.13.0"
+btleplug = "0.13.5"
 futures = "0.3.32"
 
 # GUI overlay
