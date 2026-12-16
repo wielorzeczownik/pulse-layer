@@ -122,7 +122,9 @@ jobs:
 
       - name: Build
         if: ${{ matrix.target != 'universal-apple-darwin' }}
-        run: cargo build --release --locked --target ${{ matrix.target }}
+        env:
+          TARGET: ${{ matrix.target }}
+        run: cargo build --release --locked --target "$TARGET"
 
       - name: Build universal macOS binary
         if: ${{ matrix.target == 'universal-apple-darwin' }}
