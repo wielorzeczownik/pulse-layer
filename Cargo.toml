@@ -41,7 +41,7 @@ serde_json = "1.0.149"
 # Utilities
 dirs = "7.0.0"
 sys-locale = "0.3.2"
-uuid = "1.22.0"
+uuid = "1.29.3"
 
 # Self-update
 cargo-packager-updater = "0.2.3"
