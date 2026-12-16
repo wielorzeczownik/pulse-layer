@@ -24,7 +24,7 @@ tokio = { version = "1.50.0", features = ["full"] }
 anyhow = "1.0.105"
 
 # HTTP server
-axum = { version = "0.8.8", features = ["ws"] }
+axum = { version = "0.8.9", features = ["ws"] }
 
 # Bluetooth
 btleplug = "0.13.0"
