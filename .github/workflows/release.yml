@@ -18,22 +18,25 @@ env:
   # renovate: datasource=crate depName=cargo-packager
   CARGO_PACKAGER_VERSION: 0.11.8
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   release-please:
     name: Release PR
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: write
-      pull-requests: write
-      issues: write
+      contents: write # release-please pushes the release branch and tag
+      pull-requests: write # open and merge the release PR
+      issues: write # release-please labels the release PR
     outputs:
       released: ${{ steps.urgent_release.outputs.release_created || steps.release.outputs.release_created }}
       tag: ${{ steps.urgent_release.outputs.tag_name || steps.release.outputs.tag_name }}
-      version: ${{ steps.urgent_release.outputs.version || steps.release.outputs.version }}
     steps:
       - name: Merge release PR
-        if: github.event_name == 'schedule'
+        if: ${{ github.event_name == 'schedule' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -46,7 +49,7 @@ jobs:
 
       - name: Merge release PR for an urgent fix
         id: urgent
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[SECURITY]')
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[SECURITY]') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -55,7 +58,7 @@ jobs:
 
       - name: Release Please after the urgent merge
         id: urgent_release
-        if: steps.urgent.outcome == 'success'
+        if: ${{ steps.urgent.outcome == 'success' }}
         uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
 
   build-artifacts:
@@ -64,6 +67,7 @@ jobs:
     if: ${{ needs.release-please.outputs.released == 'true' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
+    environment: release # holds CARGO_PACKAGER_SIGN_PRIVATE_KEY
     permissions:
       contents: read
     strategy:
@@ -82,7 +86,7 @@ jobs:
           - os: windows-11-arm
             target: aarch64-pc-windows-msvc
             archive: zip
-          - os: ubuntu-22.04
+          - os: ubuntu-24.04
             target: x86_64-unknown-linux-gnu
             archive: tar.gz
     steps:
@@ -93,9 +97,11 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
-        with:
-          targets: ${{ matrix.target == 'universal-apple-darwin' && 'aarch64-apple-darwin,x86_64-apple-darwin' || matrix.target }}
+        env:
+          TARGETS: ${{ matrix.target == 'universal-apple-darwin' && 'aarch64-apple-darwin,x86_64-apple-darwin' || matrix.target }}
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update --target "$TARGETS"
+          rustup default stable
 
       - name: Cache Cargo
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -117,7 +123,9 @@ jobs:
 
       - name: Build
         if: ${{ matrix.target != 'universal-apple-darwin' }}
-        run: cargo build --release --locked --target ${{ matrix.target }}
+        env:
+          TARGET: ${{ matrix.target }}
+        run: cargo build --release --locked --target "$TARGET"
 
       - name: Build universal macOS binary
         if: ${{ matrix.target == 'universal-apple-darwin' }}
@@ -194,6 +202,8 @@ jobs:
           apprun="$HOME/.cache/.cargo-packager/AppImage/AppRun-${TARGET%%-*}"
           mkdir -p "$(dirname "$apprun")"
           curl -fsSL -o "$apprun" "https://github.com/tauri-apps/binary-releases/releases/download/apprun-old/AppRun-${TARGET%%-*}"
+          # AppRun-x86_64, the only Linux target.
+          echo "f30140a43a0a59e46db21bdefdf749b9e9f2c6946e92afabbacf98b8ae73fb4f  $apprun" | sha256sum --check --strict
           chmod 0755 "$apprun"
           cargo packager --release --target "$TARGET" --formats deb,appimage
           out="target/${TARGET}/release"
@@ -217,6 +227,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          if-no-files-found: error
           name: binaries-${{ matrix.target }}
           path: dist/*
 
@@ -232,9 +243,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
-      contents: write
-      id-token: write
-      attestations: write
+      contents: write # upload assets and publish the draft release
+      id-token: write # sign the provenance attestation
+      attestations: write # store the provenance attestation
     steps:
       - name: Download binary artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
