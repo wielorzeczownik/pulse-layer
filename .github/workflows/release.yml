@@ -67,6 +67,7 @@ jobs:
     if: ${{ needs.release-please.outputs.released == 'true' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
+    environment: release # holds CARGO_PACKAGER_SIGN_PRIVATE_KEY
     permissions:
       contents: read
     strategy:
