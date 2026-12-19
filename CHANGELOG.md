@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.3](https://github.com/wielorzeczownik/pulse-layer/compare/v0.5.2...v0.5.3) (2026-12-19)
+
+
+### Fixed
+
+* **deps:** update rust crate btleplug to 0.13.6 ([#435](https://github.com/wielorzeczownik/pulse-layer/issues/435)) ([2f7d551](https://github.com/wielorzeczownik/pulse-layer/commit/2f7d551ed6166a9b7e65d36643233454c126e821))
+* **deps:** update serde ([#436](https://github.com/wielorzeczownik/pulse-layer/issues/436)) ([496e536](https://github.com/wielorzeczownik/pulse-layer/commit/496e536a3a1223588ccba61632566795979ee6b7))
+
 ## [0.5.2](https://github.com/wielorzeczownik/pulse-layer/compare/v0.5.1...v0.5.2) (2026-12-16)
 
 
