@@ -14,7 +14,7 @@ interface Config {
 interface WsMessage {
   config?: Config;
   // The server sends null once the ring disconnects.
-  bpm?: number | null;
+  bpm?: number;
 }
 
 const root = document.documentElement;
