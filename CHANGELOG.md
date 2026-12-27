@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.4](https://github.com/wielorzeczownik/pulse-layer/compare/v0.5.3...v0.5.4) (2026-12-26)
+
+
+### Fixed
+
+* **deps:** lock file maintenance ([#451](https://github.com/wielorzeczownik/pulse-layer/issues/451)) ([453ec16](https://github.com/wielorzeczownik/pulse-layer/commit/453ec16ba2fc421e2402390455bf909c243967f0))
+
 ## [0.5.3](https://github.com/wielorzeczownik/pulse-layer/compare/v0.5.2...v0.5.3) (2026-12-20)
 
 
