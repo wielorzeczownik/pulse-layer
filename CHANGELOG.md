@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.5.5](https://github.com/wielorzeczownik/pulse-layer/compare/v0.5.4...v0.5.5) (2026-12-30)
+
+
+### Fixed
+
+* **deps:** lock file maintenance ([#468](https://github.com/wielorzeczownik/pulse-layer/issues/468)) ([8e460cf](https://github.com/wielorzeczownik/pulse-layer/commit/8e460cf83f6090d04850bb6cadc2574c50f8c6ab))
+* **deps:** update rust crate btleplug to 0.13.7 ([#460](https://github.com/wielorzeczownik/pulse-layer/issues/460)) ([915c5df](https://github.com/wielorzeczownik/pulse-layer/commit/915c5df43ccb222f4d85d9c669686ad280568905))
+* **deps:** update rust crate tokio to 1.55.0 ([#461](https://github.com/wielorzeczownik/pulse-layer/issues/461)) ([59eaeb1](https://github.com/wielorzeczownik/pulse-layer/commit/59eaeb1fcb008e9f48b7b1e2e23122db1f5df1d3))
+* **deps:** update rust crate uuid to 1.30.0 ([#465](https://github.com/wielorzeczownik/pulse-layer/issues/465)) ([50aaf16](https://github.com/wielorzeczownik/pulse-layer/commit/50aaf1686aacdfe134c68c9bc0568b478094c6a3))
+
 ## [0.5.4](https://github.com/wielorzeczownik/pulse-layer/compare/v0.5.3...v0.5.4) (2026-12-26)
 
 
